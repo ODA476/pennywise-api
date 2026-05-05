@@ -29,7 +29,7 @@ class TransactionBase(BaseModel):
     amount: Decimal
     description: Optional[str] = None
     type: TransactionType 
-    category_id: int
+    category_id: str
 
 class TransactionCreate(TransactionBase):
     pass  
