@@ -1,5 +1,5 @@
 from pydantic import BaseModel, EmailStr
-from typing import List, Optional
+from typing import Optional
 from datetime import datetime
 from decimal import Decimal
 import enum
@@ -18,7 +18,7 @@ class UserCreate(UserBase):
 
 # res
 class User(UserBase):
-    id: int
+    id: str
 
     class Config:
         from_attributes = True # Tells Pydantic to read data even if it's noit a dict
@@ -36,8 +36,8 @@ class TransactionCreate(TransactionBase):
 
 # res
 class Transaction(TransactionBase):
-    id: int
-    user_id: int
+    id: str
+    user_id: str
     date: datetime
 
     class Config:
@@ -51,7 +51,7 @@ class CategoryCreate(CategoryBase):
     pass
 
 class Category(CategoryBase):
-    id: int
+    id: str
     name: str
 
     class Config:
@@ -69,8 +69,8 @@ class SavingsGoalCreate(SavingsGoalBase):
     pass
 
 class SavingsGoal(SavingsGoalBase):
-    id: int
-    user_id: int
+    id: str
+    user_id: str
     is_completed: bool
 
     class Config:
